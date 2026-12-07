@@ -1,0 +1,6 @@
+{
+  "appId": "com.vortex.app",
+  "appName": "Vortex",
+  "webDir": "www",
+  "android": { "allowMixedContent": true }
+}
