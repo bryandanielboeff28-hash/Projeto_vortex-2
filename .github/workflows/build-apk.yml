@@ -19,6 +19,13 @@ jobs:
       - run: |
           npx cap add android
           npx cap sync android
+      - name: Aplicar icone do app
+        run: |
+          unzip -oq vortex-icone.zip -d /tmp/icone
+          SRC=$(find /tmp/icone -type d -name android-mipmaps | head -1)
+          test -n "$SRC"
+          cp -rf "$SRC"/mipmap-* android/app/src/main/res/
+          ls -R android/app/src/main/res | grep -i ic_launcher
       - working-directory: android
         run: |
           chmod +x gradlew
